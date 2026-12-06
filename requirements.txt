@@ -1,0 +1,2 @@
+# No dependencies — the gateway is Python stdlib only.
+# This file exists so Render's Python environment has nothing to install.

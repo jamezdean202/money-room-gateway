@@ -1,0 +1,51 @@
+# Money Room gateway — Render deployment (free tier)
+# Deploy: Render dashboard > New > Web Service > connect a repo whose
+# root holds this folder's files (app.py, render.yaml,
+# requirements.txt) > pick the Free plan. Render gives the service
+# a free https://<name>.onrender.com address — that address (plus
+# /api/v1) goes into ../config.json as base_url.
+#
+# Secrets (sync: false) are set in the Render dashboard under
+# Environment — never committed here. Generate four long random
+# Bearer keys (e.g. `openssl rand -hex 32` each) and paste them in:
+#   GATEWAY_KEY_MARCUS — Marcus's key (full access to all 3 projects)
+#   GATEWAY_KEY_GEMINI — the Gemini seat's key
+#   GATEWAY_KEY_CLAUDE — the Claude seat's key
+#   GATEWAY_KEY_DAVID  — Brother David's seat key (a person, not an
+#                        AI — scoped to the Frontline project by
+#                        default; widen with GATEWAY_PROJECTS_DAVID)
+# Provider keys come later, after deploy, via the secure flow:
+#   GOOGLE_AI_STUDIO_KEY — James's Google AI Studio key (Gemini)
+#   ANTHROPIC_API_KEY    — James's Anthropic key (Claude)
+# Leave the provider keys unset for now: agent tasks simply stay
+# "pending" until a key is added and the service restarts.
+#
+# Free-tier notes (honest limits):
+# - The service sleeps after ~15 min idle; the first request after
+#   that takes ~30-60s to wake it. Normal after that.
+# - The disk is ephemeral: the SQLite file resets on redeploy/restart,
+#   so Same Page memory stored only here can be lost. For durable
+#   memory, move to Render's free Postgres (90-day expiry) or a paid
+#   disk later — the schema is plain SQL and ports cleanly.
+
+services:
+  - type: web
+    name: money-room-gateway
+    env: python
+    plan: free
+    buildCommand: echo "stdlib only - nothing to build"
+    startCommand: python3 app.py
+    healthCheckPath: /health
+    envVars:
+      - key: GATEWAY_KEY_MARCUS
+        sync: false
+      - key: GATEWAY_KEY_GEMINI
+        sync: false
+      - key: GATEWAY_KEY_CLAUDE
+        sync: false
+      - key: GATEWAY_KEY_DAVID
+        sync: false
+      - key: GOOGLE_AI_STUDIO_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
