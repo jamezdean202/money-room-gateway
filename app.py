@@ -246,7 +246,7 @@ def call_gemini(prompt: str) -> str:
     req.add_header("Content-Type", "application/json")
     req.add_header("x-goog-api-key", key)
     try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=300) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:500]
@@ -275,7 +275,7 @@ def call_claude(prompt: str) -> str:
     req.add_header("x-api-key", key)
     req.add_header("anthropic-version", "2023-06-01")
     try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=300) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:500]
