@@ -239,7 +239,7 @@ def call_gemini(prompt: str) -> str:
     ).encode("utf-8")
     req = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        "gemini-2.0-flash:generateContent",
+        "gemini-3.8-flash:generateContent",
         data=payload,
         method="POST",
     )
